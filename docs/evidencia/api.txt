@@ -1,0 +1,52 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.6, pytest-9.2.0, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+rootdir: .
+plugins: anyio-4.16.0
+collecting ... collected 34 items
+
+pruebas/api/test_api.py::test_catalogo_inicial_en_orden_y_sin_datos_internos PASSED [  2%]
+pruebas/api/test_api.py::test_todo_el_panel_exige_sesion[GET-productos] PASSED [  5%]
+pruebas/api/test_api.py::test_todo_el_panel_exige_sesion[POST-productos] PASSED [  8%]
+pruebas/api/test_api.py::test_todo_el_panel_exige_sesion[PUT-productos/1] PASSED [ 11%]
+pruebas/api/test_api.py::test_todo_el_panel_exige_sesion[POST-productos/1/stock] PASSED [ 14%]
+pruebas/api/test_api.py::test_todo_el_panel_exige_sesion[GET-productos/1/movimientos] PASSED [ 17%]
+pruebas/api/test_api.py::test_todo_el_panel_exige_sesion[GET-reporte] PASSED [ 20%]
+pruebas/api/test_api.py::test_todo_el_panel_exige_sesion[GET-reportes] PASSED [ 23%]
+pruebas/api/test_api.py::test_todo_el_panel_exige_sesion[POST-reportes] PASSED [ 26%]
+pruebas/api/test_api.py::test_todo_el_panel_exige_sesion[GET-reportes/2026-01-01] PASSED [ 29%]
+pruebas/api/test_api.py::test_sesion_se_cierra_y_vence PASSED            [ 32%]
+pruebas/api/test_api.py::test_muchos_intentos_fallidos_bloquean_el_acceso PASSED [ 35%]
+pruebas/api/test_api.py::test_crear_editar_y_ocultar PASSED              [ 38%]
+pruebas/api/test_api.py::test_nombre_repetido PASSED                     [ 41%]
+pruebas/api/test_api.py::test_datos_invalidos[precio--1] PASSED          [ 44%]
+pruebas/api/test_api.py::test_datos_invalidos[precio-1.999] PASSED       [ 47%]
+pruebas/api/test_api.py::test_datos_invalidos[stock--1] PASSED           [ 50%]
+pruebas/api/test_api.py::test_datos_invalidos[nombre-   ] PASSED         [ 52%]
+pruebas/api/test_api.py::test_datos_invalidos[nombre-\xbf?] PASSED       [ 55%]
+pruebas/api/test_api.py::test_datos_invalidos[luz-valor5] PASSED         [ 58%]
+pruebas/api/test_api.py::test_datos_invalidos[luz-valor6] PASSED         [ 61%]
+pruebas/api/test_api.py::test_datos_invalidos[nivelLuz-4] PASSED         [ 64%]
+pruebas/api/test_api.py::test_datos_invalidos[foto-javascript:alert(1)] PASSED [ 67%]
+pruebas/api/test_api.py::test_ajustes_de_stock PASSED                    [ 70%]
+pruebas/api/test_api.py::test_ajustes_simultaneos_no_se_pisan PASSED     [ 73%]
+pruebas/api/test_api.py::test_reporte PASSED                             [ 76%]
+pruebas/api/test_api.py::test_reporte_automatico_al_encender PASSED      [ 79%]
+pruebas/api/test_api.py::test_csv_descargable_y_sin_formulas PASSED      [ 82%]
+pruebas/api/test_api.py::test_no_publica_archivos_privados[/.env] PASSED [ 85%]
+pruebas/api/test_api.py::test_no_publica_archivos_privados[/api/config.py] PASSED [ 88%]
+pruebas/api/test_api.py::test_no_publica_archivos_privados[/js/../.env] PASSED [ 91%]
+pruebas/api/test_api.py::test_no_publica_archivos_privados[/js/%2e%2e/.env] PASSED [ 94%]
+pruebas/api/test_api.py::test_no_publica_archivos_privados[/package.json] PASSED [ 97%]
+pruebas/api/test_api.py::test_solo_live_server_puede_leer_desde_otra_direccion PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\lib\site-packages\fastapi\telemetry\_api.py:10
+  .\.venv\lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv\lib\site-packages\fastapi\testclient.py:1
+  .\.venv\lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 34 passed, 2 warnings in 8.95s ========================

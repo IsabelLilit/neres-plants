@@ -1,0 +1,11 @@
+[WebServer] INFO:     Started server process [19872]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
+[WebServer] INFO:     Reporte de inventario guardado en <temporal>\neres-2t0wbg\inventario-2026-12-25.csv
+
+Running 1 test using 1 worker
+
+  ok 1 [panel] › pruebas\panel\panel.spec.js:5:1 › entrar, crear, editar, mover stock y descargar el reporte (23.6s)
+
+  1 passed (55.4s)
