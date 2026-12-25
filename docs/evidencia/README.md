@@ -2,8 +2,8 @@
 
 Archivo generado por `npm run evidencia`. No lo edites a mano.
 
-- **Fecha:** 2026-12-25 06:55 UTC
-- **Código probado:** commit `a468b69`
+- **Fecha:** 2026-12-25 07:08 UTC
+- **Código probado:** commit `0c42bc7`
 - **Entorno:** Windows_NT 10.0.19045, Node v20.13.1, Python 3.10.6, FastAPI 0.162.5, Playwright 1.66.1, MySQL 8.0.42
 
 | Grupo | Resultado | Pasaron | Fallaron | Salida completa |

@@ -49,4 +49,4 @@ pruebas/api/test_api.py::test_solo_live_server_puede_leer_desde_otra_direccion P
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 34 passed, 2 warnings in 8.95s ========================
+======================= 34 passed, 2 warnings in 7.71s ========================
