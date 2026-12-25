@@ -1,7 +1,6 @@
 """API de Nere's Plants. También entrega la tienda y el panel."""
 
 import asyncio
-import json
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -13,7 +12,7 @@ from sqlalchemy import select
 from . import productos, reportes, seguridad
 from .config import RAIZ, config
 from .db import Sesion, motor
-from .esquemas import ProductoNuevo
+from .incorporar import incorporar
 from .modelos import Base, Producto
 
 
@@ -23,10 +22,7 @@ def preparar_base() -> None:
     with Sesion() as sesion:
         if sesion.scalar(select(Producto.id).limit(1)) is not None:
             return
-        for planta in json.loads((RAIZ / "datos" / "plantas.json").read_text(encoding="utf-8")):
-            productos.crear_producto(sesion, ProductoNuevo.model_validate(planta))
-            sesion.flush()  # conserva el orden del archivo
-        sesion.commit()
+        incorporar(sesion, con_datos_ficticios=True)
 
 
 @asynccontextmanager

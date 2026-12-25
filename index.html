@@ -54,6 +54,10 @@
                                 <path d="M-6 -10 L-24 -22 M-3 -22 L-26 -40 M3 -30 L-6 -58 M10 -24 L27 -42 M8 -12 L24 -20" stroke="#1b5e20" stroke-width="3" stroke-linecap="round"/>
                             </g>
                             <path id="hoja-s" d="M-9 0 C-9 -40 -5 -76 0 -100 C5 -76 9 -40 9 0Z" stroke="#dce775" stroke-width="1.2"/>
+                            <g id="hoja-a">
+                                <path d="M0 -20 C-15 -38 -14 -74 0 -98 C14 -74 15 -38 0 -20Z"/>
+                                <path d="M0 -20 V-92" stroke="#2e7d32" stroke-width="1.5"/>
+                            </g>
                             <path id="corazon" d="M0 0 C-9 -6 -12 -15 -5 -18 C-2 -19 0 -16 0 -14 C0 -16 2 -19 5 -18 C12 -15 9 -6 0 0Z"/>
                             <g id="hoja-c">
                                 <ellipse cx="0" cy="-26" rx="13" ry="26" fill="#66bb6a"/>
@@ -125,6 +129,16 @@
                         <g id="p-sansevieria" style="visibility:hidden;opacity:0">
                             <use href="#hoja-s" fill="#81c784" transform="translate(200 186) rotate(-25) scale(0.66)"/><use href="#hoja-s" fill="#66bb6a" transform="translate(200 186) rotate(-11) scale(0.9)"/><use href="#hoja-s" fill="#81c784" transform="translate(200 186) rotate(2) scale(1.06)"/><use href="#hoja-s" fill="#66bb6a" transform="translate(200 186) rotate(13) scale(0.86)"/><use href="#hoja-s" fill="#81c784" transform="translate(200 186) rotate(26) scale(0.62)"/>
                         </g>
+                        <g id="p-aspidistra" style="visibility:hidden;opacity:0">
+                            <g stroke="#a5d6a7" stroke-width="2.5" fill="none" stroke-linecap="round">
+                                <path class="trazo" d="M200 186 L189 170"/>
+                                <path class="trazo" d="M200 186 L195 166"/>
+                                <path class="trazo" d="M200 186 L201 164"/>
+                                <path class="trazo" d="M200 186 L206 167"/>
+                                <path class="trazo" d="M200 186 L212 171"/>
+                            </g>
+                            <use href="#hoja-a" fill="#66bb6a" transform="translate(200 186) rotate(-38) scale(0.82)"/><use href="#hoja-a" fill="#66bb6a" transform="translate(200 186) rotate(40) scale(0.78)"/><use href="#hoja-a" fill="#81c784" transform="translate(200 186) rotate(-17) scale(0.98)"/><use href="#hoja-a" fill="#81c784" transform="translate(200 186) rotate(20) scale(0.94)"/><use href="#hoja-a" fill="#a5d6a7" transform="translate(200 186) rotate(2) scale(1.04)"/>
+                        </g>
                         <g id="p-pothos" style="visibility:hidden;opacity:0">
                             <g stroke="#a5d6a7" stroke-width="2" fill="none" stroke-linecap="round">
                                 <path class="trazo" d="M170 188 C150 196 142 218 146 250"/>
@@ -186,7 +200,7 @@
                     <h2>Plantas destacadas</h2>
                     <p>Nuestras favoritas para empezar a llenar tu espacio de verde.</p>
                 </div>
-                <!-- COMPLETAR: confirma que vendes estas seis plantas (o cambia la lista),
+                <!-- COMPLETAR: confirma que vendes estas siete plantas (o cambia la lista),
                      completa precio, tamaño y stock desde el panel (admin.html) o en datos/plantas.json,
                      y reemplaza las fotos provisorias. -->
                 <!-- COMPLETAR: precios y stock son de demostración. Al poner los reales, cambia
@@ -273,7 +287,8 @@
             <p>© 2026 Nere's Plants. Proyecto de portafolio: la tienda y sus datos de contacto son ficticios.</p>
             <!-- COMPLETAR: borrar este crédito cuando reemplaces las fotos provisorias. -->
             <p>Fotos provisorias de <a href="https://unsplash.com/?utm_source=neres_plants&utm_medium=referral">Unsplash</a>:
-                Fujiphilm, Wander Fleur, Earl Wilcox, Kara Eads y feey.</p>
+                Fujiphilm, Wander Fleur, Earl Wilcox, Kara Eads y feey.
+                Aspidistra: frau-doktor, <a href="https://commons.wikimedia.org/wiki/File:Aspidistra-elatior.jpg">Wikimedia Commons</a>.</p>
         </div>
     </footer>
 

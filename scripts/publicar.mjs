@@ -6,7 +6,7 @@ import path from "node:path";
 import { RAIZ, ejecutar, principal } from "./entorno.mjs";
 
 const ARCHIVOS = [
-    "index.html", "css/estilos.css", "css/carrito.css", "datos/plantas.json",
+    "index.html", "css/estilos.css", "css/carrito.css", "datos/plantas.json", "img/aspidistra.jpg",
     ...["carrito", "catalogo", "config", "datos", "escena", "principal", "recomendador", "reglas", "utiles"].map((n) => `js/${n}.js`)
 ];
 

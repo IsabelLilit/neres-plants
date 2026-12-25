@@ -16,7 +16,7 @@ Navegador ── index.html ── GET /api/productos ─┐
 | `config.js` | WhatsApp, moneda, dirección de la API |
 | `datos.js` | Pide las plantas a la API o al archivo de respaldo |
 | `catalogo.js` | Tarjetas y filtros |
-| `reglas.js` | Puntaje del recomendador, sin nada de pantalla |
+| `reglas.js` | Reglas y explicaciones del recomendador, sin nada de pantalla |
 | `recomendador.js`, `escena.js` | Preguntas del test y dibujo animado |
 | `carrito.js` | Carrito, guardado en `localStorage` |
 | `admin.js` | Panel |
@@ -24,7 +24,13 @@ Navegador ── index.html ── GET /api/productos ─┐
 
 Todo texto que venga de los datos debe pasar por `esc()` antes de ir a `innerHTML`.
 
-**Recomendador.** Descarta las plantas sin stock, las que no toleran la luz elegida y, si hay mascotas, las tóxicas. Luego suma 3 puntos por la luz, 2 si la persona tiene tiempo suficiente y 1 más si coincide exacto. Muestra las dos mejores.
+**Recomendador.** Primero descarta las plantas sin stock, las que no toleran la luz elegida y, si hay mascotas, las tóxicas. Esas tres condiciones nunca se relajan. Con las que quedan hay tres resultados:
+
+| Resultado | Cuándo | Qué muestra |
+| --- | --- | --- |
+| Exactas | Alguna pide el tiempo que la persona tiene, o menos | Hasta dos, primero la de atención más parecida |
+| Alternativas | Todas piden más tiempo | Hasta dos, con el motivo y el aviso «Requiere más tiempo de cuidado» |
+| Vacío | No queda ninguna | El motivo (agotada, no segura o sin plantas para esa luz) y botones para cambiar las respuestas o consultar |
 
 ## API (`api/`)
 
@@ -47,7 +53,7 @@ Las rutas `/api/admin` exigen sesión. La sesión va en una cookie que JavaScrip
 - `productos`: datos, precio, stock y stock mínimo de cada planta.
 - `movimientos_stock`: cada entrada o salida, con motivo, fecha y stock resultante.
 
-Las tablas se crean solas al encender. Si `productos` está vacía, se carga `datos/plantas.json`; después ese archivo ya no cambia la base. Si modificas `modelos.py`, las tablas existentes **no** se actualizan solas: hay que hacerlo con `ALTER TABLE`.
+Las tablas se crean solas al encender. Si `productos` está vacía, se carga `datos/plantas.json`; después ese archivo ya no cambia la base por sí solo: `npm run incorporar` (`api/incorporar.py`) agrega las plantas que falten. Las reconoce por su `slug`, que es único, así que repetirlo no duplica nada. Si modificas `modelos.py`, las tablas existentes **no** se actualizan solas: hay que hacerlo con `ALTER TABLE`.
 
 ## Dónde se guarda
 

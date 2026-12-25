@@ -10,7 +10,7 @@ test("entrar, crear, editar, mover stock y descargar el reporte", async ({ page 
     await expect(page.locator("#aviso")).toHaveText("Usuario o contraseña incorrectos");
     await page.getByLabel("Contraseña").fill(process.env.ADMIN_CLAVE);
     await page.getByRole("button", { name: "Entrar" }).click();
-    await expect(page.locator("#productos tr")).toHaveCount(6);
+    await expect(page.locator("#productos tr")).toHaveCount(7);
 
     // Crear
     await page.getByRole("button", { name: "Nuevo producto" }).click();
@@ -64,7 +64,7 @@ test("entrar, crear, editar, mover stock y descargar el reporte", async ({ page 
     // La tienda, servida por la API, muestra solo lo que está a la venta
     await page.goto("/");
     await expect(page.locator("#catalogo")).toHaveAttribute("data-origen", "api");
-    await expect(page.locator("#catalogo .planta")).toHaveCount(6);
+    await expect(page.locator("#catalogo .planta")).toHaveCount(7);
 
     // Salir
     await page.goto("/admin");
