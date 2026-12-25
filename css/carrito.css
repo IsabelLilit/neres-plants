@@ -1,0 +1,133 @@
+/* Botón del encabezado */
+.nav-botones{
+    display: flex;
+    gap: var(--esp-2);
+    order: 3;
+}
+.carrito-boton{
+    background: none;
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: var(--radio-s);
+    color: white;
+    font: inherit;
+    font-variant-numeric: lining-nums;
+    font-weight: 700;
+    font-size: var(--letra-s);
+    padding: var(--esp-2) var(--esp-3);
+    cursor: pointer;
+}
+.carrito-boton:focus-visible,
+.cantidad button:focus-visible{
+    outline: 3px solid var(--verde-vivo);
+    outline-offset: 2px;
+}
+nav #menu{
+    order: 2;
+}
+@media (max-width: 720px){
+    nav #menu{
+        order: 4;
+    }
+}
+
+/* Catálogo */
+.aviso-catalogo{
+    margin-bottom: var(--esp-5);
+    font-size: var(--letra-s);
+    color: var(--texto-suave);
+}
+.planta .stock{
+    font-size: var(--letra-s);
+    font-weight: 700;
+    color: var(--verde);
+}
+.planta .stock.agotada{
+    color: var(--aviso);
+}
+
+/* Panel lateral */
+.carrito{
+    margin: 0 0 0 auto;
+    width: min(440px, 100%);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border: none;
+    padding: var(--esp-5);
+    background-color: var(--crema);
+    color: var(--texto);
+}
+.carrito::backdrop{
+    background-color: rgba(10, 43, 14, 0.6);
+}
+.carrito-cabecera{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--esp-3);
+}
+.carrito-demo{
+    border: 1px dashed var(--tierra);
+    border-radius: var(--radio-s);
+    padding: var(--esp-2) var(--esp-3);
+    font-size: var(--letra-s);
+}
+.carrito-mensaje{
+    min-height: 1.6em;
+    margin: var(--esp-3) 0;
+    font-weight: 700;
+    color: var(--verde-oscuro);
+}
+.carrito-lineas{
+    list-style: none;
+}
+.carrito-linea{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--esp-2) var(--esp-4);
+    align-items: center;
+    padding: var(--esp-4) 0;
+    border-top: 1px solid var(--linea);
+}
+.carrito-linea > div:first-child span{
+    display: block;
+    font-size: var(--letra-s);
+    color: var(--texto-suave);
+}
+.carrito-linea .volver{
+    justify-self: end;
+    font-size: var(--letra-s);
+}
+.carrito-subtotal{
+    font-weight: 700;
+}
+.cantidad{
+    display: flex;
+    align-items: center;
+    gap: var(--esp-3);
+}
+.cantidad button{
+    width: 36px;
+    height: 36px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--verde-noche);
+    background-color: white;
+    border: 1.5px solid var(--linea);
+    border-radius: var(--radio-s);
+    cursor: pointer;
+}
+.cantidad button:disabled{
+    opacity: .4;
+    cursor: not-allowed;
+}
+.carrito-total{
+    display: flex;
+    justify-content: space-between;
+    padding: var(--esp-4) 0;
+    border-top: 2px solid var(--verde-noche);
+    font-size: var(--letra-l);
+}
+.carrito .boton{
+    width: 100%;
+}

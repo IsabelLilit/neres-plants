@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nere's Plants</title>
+    <!-- COMPLETAR: descripción real de la tienda para Google (1 o 2 frases). -->
+    <meta name="description" content="Tienda online de plantas decorativas, accesorios y consejos de cuidado.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b5e20'/%3E%3Cpath d='M9 23c0-9 6-14 15-14 0 9-5 15-14 15' fill='%23c8e6c9'/%3E%3Cpath d='M9 24l9-9' stroke='%231b5e20' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/carrito.css">
+</head>
+<body>
+    <header>
+        <nav class="contenedor" aria-label="Principal">
+            <a class="logo" href="#inicio">Nere's Plants</a>
+            <div class="nav-botones">
+                <button class="carrito-boton" type="button" id="abrir-carrito" aria-haspopup="dialog">Carrito <span id="carrito-cuenta">0</span></button>
+                <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+            </div>
+            <ul id="menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#plantas">Plantas</a></li>
+                <li><a href="#test">¿Cuál va contigo?</a></li>
+                <li><a href="#servicios">Por qué elegirnos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="contenedor">
+                <div class="hero-texto">
+                    <!-- COMPLETAR: si quieres, reemplaza el título por una frase que solo diga Nere's Plants. -->
+                    <h1 class="entra">Encuentra la planta perfecta para tu hogar</h1>
+                    <p class="entra" style="--retraso: 90ms">
+                        Tienda online especializada en plantas decorativas,
+                        accesorios y consejos de cuidado.
+                    </p>
+                    <p class="hero-guia entra" style="--retraso: 180ms">
+                        Responde tres preguntas y te decimos cuál va contigo.
+                        <span class="solo-pantalla-grande">¿Ya sabes lo que buscas? <a class="enlace" href="#plantas">Mira el catálogo</a>.</span>
+                    </p>
+                    <svg class="escena" viewBox="0 0 400 260" aria-hidden="true" focusable="false">
+                        <defs>
+                            <path id="hoja" d="M0 0 C-12 -8 -16 -26 -2 -36 C12 -30 12 -10 0 0Z"/>
+                            <g id="hoja-m">
+                                <path d="M0 0 C-26 -6 -40 -34 -24 -54 C-8 -70 22 -64 30 -40 C36 -20 18 -4 0 0Z" fill="#66bb6a"/>
+                                <path d="M-6 -10 L-24 -22 M-3 -22 L-26 -40 M3 -30 L-6 -58 M10 -24 L27 -42 M8 -12 L24 -20" stroke="#1b5e20" stroke-width="3" stroke-linecap="round"/>
+                            </g>
+                            <path id="hoja-s" d="M-9 0 C-9 -40 -5 -76 0 -100 C5 -76 9 -40 9 0Z" stroke="#dce775" stroke-width="1.2"/>
+                            <g id="hoja-a">
+                                <path d="M0 -20 C-15 -38 -14 -74 0 -98 C14 -74 15 -38 0 -20Z"/>
+                                <path d="M0 -20 V-92" stroke="#2e7d32" stroke-width="1.5"/>
+                            </g>
+                            <path id="corazon" d="M0 0 C-9 -6 -12 -15 -5 -18 C-2 -19 0 -16 0 -14 C0 -16 2 -19 5 -18 C12 -15 9 -6 0 0Z"/>
+                            <g id="hoja-c">
+                                <ellipse cx="0" cy="-26" rx="13" ry="26" fill="#66bb6a"/>
+                                <path d="M0 -2 V-50" stroke="#2e7d32" stroke-width="1.5"/>
+                                <path d="M0 -12 l-8 -6 M0 -24 l-10 -6 M0 -36 l-8 -6 M0 -12 l8 -6 M0 -24 l10 -6 M0 -36 l8 -6" stroke="#1b5e20" stroke-width="2.5" stroke-linecap="round"/>
+                            </g>
+                            <g id="flor"><circle cx="0" cy="-7" r="6.5" fill="#fafafa"/><circle cx="6.7" cy="-2.2" r="6.5" fill="#fafafa"/><circle cx="4.1" cy="5.7" r="6.5" fill="#fafafa"/><circle cx="-4.1" cy="5.7" r="6.5" fill="#fafafa"/><circle cx="-6.7" cy="-2.2" r="6.5" fill="#fafafa"/><circle r="3" fill="#ce93d8"/></g>
+                            <radialGradient id="brillo-sol">
+                                <stop offset="0" stop-color="#ffe082" stop-opacity=".9"/>
+                                <stop offset="1" stop-color="#ffe082" stop-opacity="0"/>
+                            </radialGradient>
+                            <clipPath id="recorte-ventana"><rect x="16" y="14" width="92" height="118" rx="4"/></clipPath>
+                            <radialGradient id="gradiente-sombra" cx="50%" cy="58%" r="62%">
+                                <stop offset="0" stop-color="#04200a" stop-opacity=".95"/>
+                                <stop offset=".65" stop-color="#04200a" stop-opacity=".7"/>
+                                <stop offset="1" stop-color="#04200a" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="gradiente-rayo" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#ffe082" stop-opacity="1"/>
+                                <stop offset="1" stop-color="#ffe082" stop-opacity=".15"/>
+                            </linearGradient>
+                        </defs>
+
+                        <g id="e-sol-marco" clip-path="url(#recorte-ventana)">
+                            <rect x="16" y="14" width="92" height="118" fill="#2e7d32" opacity=".55"/>
+                            <g id="e-sol">
+                                <circle cx="62" cy="52" r="40" fill="url(#brillo-sol)"/>
+                                <circle cx="62" cy="52" r="15" fill="#ffe082"/>
+                            </g>
+                        </g>
+                        <g id="e-ventana" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="3">
+                            <rect x="16" y="14" width="92" height="118" rx="4"/>
+                            <path d="M62 14 V132 M16 73 H108"/>
+                        </g>
+                        <polygon id="e-rayo" points="28,132 108,132 250,232 120,232" fill="url(#gradiente-rayo)" opacity=".1"/>
+                        <line x1="0" y1="232.5" x2="400" y2="232.5" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>
+                        <rect id="e-sombra" x="-40" y="-20" width="480" height="300" fill="url(#gradiente-sombra)" opacity="0"/>
+
+                        <g id="e-centro" transform="translate(200 232) scale(1.5) translate(-200 -232)">
+                        <g id="e-plantas">
+                        <g id="p-brote">
+                            <path class="trazo" d="M200 184 C200 170 199 158 200 142" stroke="#c8e6c9" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <use href="#hoja" class="hoja" fill="#81c784" transform="translate(200 154) rotate(-55) scale(0.85)"/>
+                            <use href="#hoja" class="hoja" fill="#a5d6a7" transform="translate(200 146) rotate(50) scale(0.85)"/>
+                        </g>
+                        <g id="p-monstera" style="visibility:hidden;opacity:0">
+                            <g stroke="#a5d6a7" stroke-width="3" fill="none" stroke-linecap="round">
+                                <path class="trazo" d="M200 184 C194 160 176 140 152 128"/>
+                                <path class="trazo" d="M200 184 C208 156 226 138 250 124"/>
+                                <path class="trazo" d="M200 184 C201 156 203 130 204 104"/>
+                            </g>
+                            <use href="#hoja-m" transform="translate(152 128) rotate(-62) scale(0.9)"/>
+                            <use href="#hoja-m" transform="translate(250 124) rotate(58) scale(0.9)"/>
+                            <use href="#hoja-m" transform="translate(204 104) rotate(4) scale(1)"/>
+                        </g>
+                        <g id="p-suculenta" style="visibility:hidden;opacity:0">
+                            <ellipse cx="200" cy="162" rx="8" ry="23" fill="#a5d6a7" transform="rotate(-72 200 184)"/><ellipse cx="200" cy="162" rx="8" ry="23" fill="#a5d6a7" transform="rotate(-48 200 184)"/><ellipse cx="200" cy="162" rx="8" ry="23" fill="#a5d6a7" transform="rotate(-24 200 184)"/><ellipse cx="200" cy="162" rx="8" ry="23" fill="#a5d6a7" transform="rotate(0 200 184)"/><ellipse cx="200" cy="162" rx="8" ry="23" fill="#a5d6a7" transform="rotate(24 200 184)"/><ellipse cx="200" cy="162" rx="8" ry="23" fill="#a5d6a7" transform="rotate(48 200 184)"/><ellipse cx="200" cy="162" rx="8" ry="23" fill="#a5d6a7" transform="rotate(72 200 184)"/>
+                            <ellipse cx="200" cy="170" rx="7" ry="15" fill="#81c784" transform="rotate(-40 200 184)"/><ellipse cx="200" cy="170" rx="7" ry="15" fill="#81c784" transform="rotate(-14 200 184)"/><ellipse cx="200" cy="170" rx="7" ry="15" fill="#81c784" transform="rotate(14 200 184)"/><ellipse cx="200" cy="170" rx="7" ry="15" fill="#81c784" transform="rotate(40 200 184)"/>
+                            <ellipse cx="200" cy="176" rx="5" ry="9" fill="#66bb6a"/>
+                        </g>
+                        <g id="p-orquidea" style="visibility:hidden;opacity:0">
+                            <path d="M200 184 C178 170 152 172 138 182 C160 190 182 190 200 184Z" fill="#66bb6a"/>
+                            <path d="M200 184 C222 170 248 172 262 182 C240 190 218 190 200 184Z" fill="#81c784"/>
+                            <path class="trazo" d="M202 182 C204 140 214 106 250 86" stroke="#c5e1a5" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            <use href="#flor" transform="translate(250 86) rotate(0) scale(1.1)"/>
+                            <use href="#flor" transform="translate(233 97) rotate(20) scale(1)"/>
+                            <use href="#flor" transform="translate(219 114) rotate(-10) scale(0.9)"/>
+                        </g>
+                        <g id="p-sansevieria" style="visibility:hidden;opacity:0">
+                            <use href="#hoja-s" fill="#81c784" transform="translate(200 186) rotate(-25) scale(0.66)"/><use href="#hoja-s" fill="#66bb6a" transform="translate(200 186) rotate(-11) scale(0.9)"/><use href="#hoja-s" fill="#81c784" transform="translate(200 186) rotate(2) scale(1.06)"/><use href="#hoja-s" fill="#66bb6a" transform="translate(200 186) rotate(13) scale(0.86)"/><use href="#hoja-s" fill="#81c784" transform="translate(200 186) rotate(26) scale(0.62)"/>
+                        </g>
+                        <g id="p-aspidistra" style="visibility:hidden;opacity:0">
+                            <g stroke="#a5d6a7" stroke-width="2.5" fill="none" stroke-linecap="round">
+                                <path class="trazo" d="M200 186 L189 170"/>
+                                <path class="trazo" d="M200 186 L195 166"/>
+                                <path class="trazo" d="M200 186 L201 164"/>
+                                <path class="trazo" d="M200 186 L206 167"/>
+                                <path class="trazo" d="M200 186 L212 171"/>
+                            </g>
+                            <use href="#hoja-a" fill="#66bb6a" transform="translate(200 186) rotate(-38) scale(0.82)"/><use href="#hoja-a" fill="#66bb6a" transform="translate(200 186) rotate(40) scale(0.78)"/><use href="#hoja-a" fill="#81c784" transform="translate(200 186) rotate(-17) scale(0.98)"/><use href="#hoja-a" fill="#81c784" transform="translate(200 186) rotate(20) scale(0.94)"/><use href="#hoja-a" fill="#a5d6a7" transform="translate(200 186) rotate(2) scale(1.04)"/>
+                        </g>
+                        <g id="p-pothos" style="visibility:hidden;opacity:0">
+                            <g stroke="#a5d6a7" stroke-width="2" fill="none" stroke-linecap="round">
+                                <path class="trazo" d="M170 188 C150 196 142 218 146 250"/>
+                                <path class="trazo" d="M230 188 C252 194 262 214 258 244"/>
+                                <path class="trazo" d="M198 184 C194 170 186 158 172 148"/>
+                                <path class="trazo" d="M202 184 C208 168 222 156 236 150"/>
+                            </g>
+                            <use href="#corazon" fill="#81c784" transform="translate(157 196) rotate(200) scale(1.3)"/><use href="#corazon" fill="#c5e1a5" transform="translate(146 214) rotate(160) scale(1.3)"/><use href="#corazon" fill="#81c784" transform="translate(145 234) rotate(200) scale(1.3)"/><use href="#corazon" fill="#c5e1a5" transform="translate(147 250) rotate(170) scale(1.3)"/><use href="#corazon" fill="#c5e1a5" transform="translate(247 196) rotate(160) scale(1.3)"/><use href="#corazon" fill="#81c784" transform="translate(259 216) rotate(200) scale(1.3)"/><use href="#corazon" fill="#c5e1a5" transform="translate(257 236) rotate(160) scale(1.3)"/><use href="#corazon" fill="#81c784" transform="translate(184 156) rotate(-40) scale(1.3)"/><use href="#corazon" fill="#c5e1a5" transform="translate(172 148) rotate(-75) scale(1.3)"/><use href="#corazon" fill="#c5e1a5" transform="translate(226 156) rotate(40) scale(1.3)"/><use href="#corazon" fill="#81c784" transform="translate(236 150) rotate(75) scale(1.3)"/>
+                        </g>
+                        <g id="p-calathea" style="visibility:hidden;opacity:0">
+                            <g stroke="#81c784" stroke-width="2" fill="none" stroke-linecap="round">
+                                <path class="trazo" d="M200 184 C196 160 184 142 168 128"/>
+                                <path class="trazo" d="M200 184 C202 156 206 132 204 110"/>
+                                <path class="trazo" d="M200 184 C208 160 220 144 236 132"/>
+                                <path class="trazo" d="M200 184 C192 172 176 164 158 162"/>
+                            </g>
+                            <use href="#hoja-c" transform="translate(168 128) rotate(-40) scale(1)"/>
+                            <use href="#hoja-c" transform="translate(204 110) rotate(0) scale(1.05)"/>
+                            <use href="#hoja-c" transform="translate(236 132) rotate(42) scale(1)"/>
+                            <use href="#hoja-c" transform="translate(158 162) rotate(-78) scale(0.8)"/>
+                        </g>
+                        </g>
+
+                        <g id="e-maceta">
+                            <rect x="160" y="183" width="80" height="11" rx="3" fill="#fbfaf5"/>
+                            <path d="M165 194 h70 l-7 38 h-56z" fill="#e6e2d6"/>
+                        </g>
+                        </g>
+
+                        <g transform="translate(46 -52)">
+                        <g id="e-regadera" style="visibility:hidden;opacity:0">
+                            <path d="M292 138 L262 124 L257 129 L290 150Z" fill="#c8e6c9"/>
+                            <circle cx="259" cy="126" r="5" fill="#c8e6c9"/>
+                            <rect x="290" y="128" width="46" height="34" rx="6" fill="#c8e6c9"/>
+                            <path d="M302 128 C302 110 330 110 330 128" stroke="#c8e6c9" stroke-width="4" fill="none"/>
+                        </g>
+                        <g id="e-gotas"><circle cx="256" cy="138" r="2.6" fill="#b3e5fc" style="visibility:hidden;opacity:0"/><circle cx="262" cy="141" r="2.6" fill="#b3e5fc" style="visibility:hidden;opacity:0"/><circle cx="250" cy="142" r="2.6" fill="#b3e5fc" style="visibility:hidden;opacity:0"/><circle cx="258" cy="147" r="2.6" fill="#b3e5fc" style="visibility:hidden;opacity:0"/><circle cx="265" cy="145" r="2.6" fill="#b3e5fc" style="visibility:hidden;opacity:0"/><circle cx="252" cy="149" r="2.6" fill="#b3e5fc" style="visibility:hidden;opacity:0"/></g>
+                        </g>
+
+                        <g id="e-gato" fill="#0a2b0e" style="visibility:hidden;opacity:0">
+                            <path d="M306 232 C300 214 306 198 320 196 C334 198 340 214 334 232Z"/>
+                            <circle cx="320" cy="189" r="11"/>
+                            <path d="M311 183 L313 171 L319 180Z M329 183 L327 171 L321 180Z"/>
+                            <path d="M334 228 C350 226 354 210 345 203" stroke="#0a2b0e" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <circle cx="316" cy="188" r="1.6" fill="#c8e6c9"/>
+                            <circle cx="324" cy="188" r="1.6" fill="#c8e6c9"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="test-caja entra" id="test" role="region" aria-label="Test: qué planta va contigo" aria-live="polite" style="--retraso: 280ms">
+                    <div id="test-contenido"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="catalogo" id="plantas">
+            <div class="contenedor">
+                <div class="encabezado-seccion">
+                    <h2>Plantas destacadas</h2>
+                    <p>Nuestras favoritas para empezar a llenar tu espacio de verde.</p>
+                </div>
+                <!-- COMPLETAR: confirma que vendes estas siete plantas (o cambia la lista),
+                     completa precio, tamaño y stock desde el panel (admin.html) o en datos/plantas.json,
+                     y reemplaza las fotos provisorias. -->
+                <!-- COMPLETAR: precios y stock son de demostración. Al poner los reales, cambia
+                     PRECIOS_DEMOSTRACION en js/config.js. -->
+                <div class="filtros" role="group" aria-label="Filtrar plantas">
+                    <span class="filtros-titulo">Busca por necesidad:</span>
+                    <button type="button" class="filtro" data-filtro="poca-luz" aria-pressed="false">Poca luz</button>
+                    <button type="button" class="filtro" data-filtro="mucha-luz" aria-pressed="false">Mucho sol</button>
+                    <button type="button" class="filtro" data-filtro="mascotas" aria-pressed="false">Apta para mascotas</button>
+                    <button type="button" class="filtro" data-filtro="facil" aria-pressed="false">Fácil de cuidar</button>
+                    <span class="filtros-resultado" id="filtros-resultado" aria-live="polite"></span>
+                </div>
+                <p class="aviso-catalogo" id="aviso-catalogo" hidden></p>
+                <div class="catalogo-grid" id="catalogo"><p class="sin-resultados">Cargando plantas…</p></div>
+            </div>
+        </section>
+
+        <section class="beneficios" id="servicios">
+            <div class="contenedor">
+                <div class="encabezado-seccion">
+                    <h2>¿Por qué elegir Nere's Plants?</h2>
+                </div>
+                <!-- Textos ficticios: cámbialos si la tienda pasa a ser real. -->
+                <ul class="beneficios-lista">
+                    <li>
+                        <div>
+                            <h3>Plantas saludables y decorativas</h3>
+                            <p>Revisamos raíces, hojas y tierra de cada planta antes de entregarla.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <h3>Envíos rápidos</h3>
+                            <p>Llegan en 24 a 72 horas, en una caja pensada para que no se muevan.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <h3>Consejos personalizados</h3>
+                            <p>Cada planta viene con su guía de cuidados, y resolvemos tus dudas por chat.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <h3>Gran variedad de especies</h3>
+                            <p>Desde suculentas para el escritorio hasta monsteras para llenar un rincón.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="contacto" id="contacto">
+            <div class="contenedor">
+                <div>
+                    <h2>¿Dudas sobre qué planta elegir?</h2>
+                    <p>Escríbenos y te recomendamos la ideal según tu espacio y tu luz.</p>
+                    <!-- COMPLETAR: cambiar el correo de ejemplo por el real (o un enlace a WhatsApp). -->
+                    <a class="boton boton-claro" href="mailto:contacto@example.com">Escríbenos</a>
+                </div>
+                <!-- Datos ficticios: cámbialos si la tienda pasa a ser real. -->
+                <ul class="datos">
+                    <li><span>Correo</span><span>contacto@example.com</span></li>
+                    <li><span>WhatsApp</span><span>555 0100</span></li>
+                    <li><span>Envíos</span><span>A todo el país</span></li>
+                    <li><span>Horario</span><span>Lunes a sábado, de 9 a 18 h</span></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="carrito" id="carrito" aria-labelledby="carrito-titulo">
+        <div class="carrito-cabecera">
+            <h2 id="carrito-titulo">Tu carrito</h2>
+            <button type="button" class="volver" id="cerrar-carrito">Cerrar</button>
+        </div>
+        <p class="carrito-demo">Carrito de demostración: no se cobra ni se envía nada.</p>
+        <p class="carrito-mensaje" id="carrito-mensaje" role="status"></p>
+        <div id="carrito-contenido"></div>
+    </dialog>
+
+    <footer>
+        <div class="contenedor">
+            <p>© 2026 Nere's Plants. Proyecto de portafolio: la tienda y sus datos de contacto son ficticios.</p>
+            <!-- COMPLETAR: borrar este crédito cuando reemplaces las fotos provisorias. -->
+            <p>Fotos provisorias de <a href="https://unsplash.com/?utm_source=neres_plants&utm_medium=referral">Unsplash</a>:
+                Fujiphilm, Wander Fleur, Earl Wilcox, Kara Eads y feey.
+                Aspidistra: frau-doktor, <a href="https://commons.wikimedia.org/wiki/File:Aspidistra-elatior.jpg">Wikimedia Commons</a>.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/DrawSVGPlugin.min.js"></script>
+    <script type="module" src="js/principal.js"></script>
+</body>
+</html>
