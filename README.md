@@ -4,7 +4,7 @@ Tienda de plantas con catálogo, test para elegir planta, carrito de demostraci�
 
 **[Ver la demo](https://isabellilit.github.io/neres-plants/)** · [Resultados de las pruebas](docs/evidencia/README.md) · [Arquitectura en detalle](docs/ARQUITECTURA.md)
 
-> Proyecto de portafolio. Los precios, el stock y los tamaños son ficticios, y el carrito no cobra ni envía nada.
+> Proyecto de portafolio. La tienda, los precios, el stock y los datos de contacto son ficticios, y el carrito no cobra ni envía nada.
 > La demo muestra solo la tienda. El panel, la API y MySQL se ejecutan en local.
 
 ![Portada de la tienda con el resultado del test: Monstera y Orquídea](docs/capturas/tienda.jpg)

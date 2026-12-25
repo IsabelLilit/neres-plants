@@ -1,7 +1,6 @@
 /*
   Marcas para completar:
   - En el HTML, cada cosa pendiente tiene un comentario que empieza con "COMPLETAR:".
-  - Lo que se ve en la página con borde punteado (clase .pendiente) es un dato que falta.
   - Las fotos son provisorias de Unsplash: reemplazalas por fotos propias.
 */
 :root{
@@ -78,11 +77,6 @@ a{
 .contenedor{
     width: min(1160px, 100% - 32px);
     margin-inline: auto;
-}
-.pendiente{
-    border: 1px dashed currentColor;
-    padding: 1px var(--esp-2);
-    font-size: var(--letra-s);
 }
 
 /* ---------- Encabezado ---------- */
@@ -619,11 +613,6 @@ section{
 .beneficios-lista p{
     color: var(--texto-suave);
 }
-.beneficios-lista .pendiente{
-    display: inline-block;
-    color: var(--tierra);
-    opacity: 1;
-}
 
 /* ---------- Contacto ---------- */
 .contacto{
@@ -658,9 +647,6 @@ section{
 }
 .datos span:first-child{
     color: rgba(255,255,255,0.7);
-}
-.datos .pendiente{
-    justify-self: start;
 }
 
 /* ---------- Pie ---------- */
