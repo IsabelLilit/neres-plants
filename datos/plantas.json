@@ -110,5 +110,24 @@
     "stock": 0,
     "foto": "photo-1597306200021-f8e16b12fb45",
     "alt": "Calathea en maceta de cerámica blanca"
+  },
+  {
+    "slug": "aspidistra",
+    "nombre": "Aspidistra",
+    "texto": "Aspidistra elatior: hojas firmes que aguantan rincones oscuros.",
+    "cuidados": "Poca o media luz, sin sol directo. Regar con la tierra seca, menos en invierno.",
+    "nivelLuz": 1,
+    "nivelRiego": 2,
+    "luz": [
+      "poca",
+      "media"
+    ],
+    "tiempo": 1,
+    "mascotas": true,
+    "precio": 17900,
+    "tamano": "Maceta 15 cm",
+    "stock": 9,
+    "foto": "img/aspidistra.jpg",
+    "alt": "Aspidistra de hojas largas y verdes en maceta roja"
   }
 ]

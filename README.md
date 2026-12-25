@@ -12,7 +12,7 @@ Tienda de plantas con catálogo, test para elegir planta, carrito de demostraci�
 ## Qué incluye
 
 - **Catálogo** con filtros por luz, mascotas y facilidad de cuidado.
-- **Recomendador:** tres preguntas y dos plantas sugeridas, sin proponer nunca una tóxica a quien tiene mascotas.
+- **Recomendador:** tres preguntas y hasta dos plantas sugeridas. Nunca propone una tóxica a quien tiene mascotas, una agotada o una que no tolere la luz. Si nada encaja del todo, explica por qué.
 - **Carrito de demostración** que respeta el stock y avisa si cambió un precio.
 - **Panel de inventario** con historial de entradas y salidas, y un reporte diario en CSV para Excel.
 - **API documentada** con FastAPI y MySQL.
@@ -83,7 +83,7 @@ npm.cmd run preparar
 npm.cmd start
 ```
 
-Enciende MySQL y la API juntos. La primera vez carga las seis plantas ficticias. Ctrl+C apaga todo.
+Enciende MySQL y la API juntos. La primera vez carga las siete plantas ficticias. Ctrl+C apaga todo.
 
 | Qué | Dónde |
 | --- | --- |
@@ -121,6 +121,7 @@ Usan bases aparte, nunca la de la tienda. En Windows se ejecutan con Edge; en ot
 - **Productos y precios:** en el panel, «Nuevo producto» o «Editar». Sin precio, la tienda muestra «Consulta el precio». Para retirar una planta, desmarca «A la venta».
 - **Stock:** cambia con entradas y salidas, cada una con su motivo.
 - **Reporte:** se crea uno por día mientras la tienda está encendida. A mano: `npm.cmd run reporte`.
+- **Plantas nuevas del archivo:** `npm.cmd run incorporar` agrega a MySQL las que falten de `datos/plantas.json`, sin borrar, cambiar ni duplicar las que ya tienes. Entran sin precio y sin stock, porque los del archivo son ficticios; complétalos en el panel. Con `npm.cmd run incorporar -- --demo` entran con los ficticios.
 - **WhatsApp y moneda:** en `js/config.js`.
 
 ## Mantener este repositorio
@@ -138,10 +139,13 @@ npm.cmd run publicar       # actualiza la demo de GitHub Pages
 index.html, admin.html   Páginas de la tienda y del panel
 css/, js/                Estilos y código de las páginas
 datos/plantas.json       Catálogo ficticio: inicial y de respaldo
+img/                     Fotos propias del proyecto
 api/                     API, base de datos y reportes
 scripts/                 Preparar, encender, probar y publicar
 pruebas/                 web (tienda), panel y api
 docs/                    Arquitectura, capturas y evidencia
 ```
 
-Fotos provisorias de [Unsplash](https://unsplash.com/): Fujiphilm, Wander Fleur, Earl Wilcox, Kara Eads y feey.
+Fotos provisorias de [Unsplash](https://unsplash.com/): Fujiphilm, Wander Fleur, Earl Wilcox, Kara Eads y feey. La de la aspidistra es de frau-doktor, de dominio público, en [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Aspidistra-elatior.jpg).
+
+Cuidados y toxicidad de la aspidistra: [ASPCA](https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/cast-iron-plant) y [NC State Extension](https://plants.ces.ncsu.edu/plants/aspidistra-elatior/common-name/cast-iron-plant/).

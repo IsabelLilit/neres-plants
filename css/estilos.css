@@ -594,6 +594,21 @@ section{
     font-weight: 700;
     color: var(--verde-oscuro);
 }
+.recomendacion .mas-tiempo{
+    font-weight: 700;
+    color: var(--aviso);
+}
+.resultado-vacio{
+    text-align: center;
+}
+.resultado-vacio .test-acciones{
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.vacio-dibujo{
+    width: 150px;
+    margin: 0 auto var(--esp-4);
+}
 
 /* ---------- Servicios ---------- */
 .beneficios-lista{

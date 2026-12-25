@@ -4,10 +4,14 @@ from datetime import date, datetime, timedelta
 
 import pytest
 
+from sqlalchemy import delete, func, select
+
 from api import seguridad
 from api.config import config
 from api.db import Sesion
-from api.modelos import Movimiento
+from api.incorporar import incorporar
+from api.main import preparar_base
+from api.modelos import Movimiento, Producto
 from api.reportes import ruta_reporte
 
 NUEVO = {
@@ -26,7 +30,7 @@ def crear(admin, **cambios):
 def test_catalogo_inicial_en_orden_y_sin_datos_internos(cliente):
     plantas = cliente.get("/api/productos").json()
     assert [p["slug"] for p in plantas] == [
-        "monstera", "suculenta", "orquidea", "sansevieria", "pothos", "calathea"]
+        "monstera", "suculenta", "orquidea", "sansevieria", "pothos", "calathea", "aspidistra"]
     assert plantas[0]["precio"] == 24900
     assert "stockMinimo" not in plantas[0]
 
@@ -96,6 +100,47 @@ def test_ajustes_simultaneos_no_se_pisan(admin):
     assert sorted(codigos) == [200] * 5 + [409] * 3
 
 
+def quitar(slug):
+    with Sesion() as s:
+        id = s.scalar(select(Producto.id).where(Producto.slug == slug))
+        s.execute(delete(Movimiento).where(Movimiento.producto_id == id))
+        s.execute(delete(Producto).where(Producto.id == id))
+        s.commit()
+
+
+def test_incorporar_agrega_solo_lo_que_falta_y_no_toca_lo_demas(admin):
+    quitar("aspidistra")
+    ficus = crear(admin)
+    monstera = next(p for p in admin.get("/api/admin/productos").json() if p["slug"] == "monstera")
+    cambios = monstera | {"nombre": "Monstera grande", "precio": 555, "activo": False}
+    assert admin.put(f"/api/admin/productos/{monstera['id']}", json=cambios).status_code == 200
+    antes = {p["id"]: p for p in admin.get("/api/admin/productos").json()}
+
+    with Sesion() as s:
+        assert incorporar(s) == ["Aspidistra"]
+        assert incorporar(s) == []  # repetirlo no duplica
+        assert s.scalar(select(func.count()).select_from(Producto)) == len(antes) + 1
+
+    despues = {p["id"]: p for p in admin.get("/api/admin/productos").json()}
+    nueva = next(p for p in despues.values() if p["slug"] == "aspidistra")
+    assert {id: p for id, p in despues.items() if id != nueva["id"]} == antes
+    assert ficus["id"] in despues
+    # Sin datos ficticios fuera de la demo
+    assert (nueva["precio"], nueva["stock"], nueva["mascotas"], nueva["luz"]) == (None, 0, True, ["poca", "media"])
+    assert admin.get(f"/api/admin/productos/{nueva['id']}/movimientos").json() == []
+
+
+def test_incorporar_en_modo_demo_y_al_reiniciar(cliente):
+    quitar("aspidistra")
+    preparar_base()  # encender la API no agrega nada a una base que ya tiene productos
+    assert "aspidistra" not in [p["slug"] for p in cliente.get("/api/productos").json()]
+    with Sesion() as s:
+        assert incorporar(s, con_datos_ficticios=True) == ["Aspidistra"]
+    planta = next(p for p in cliente.get("/api/productos").json() if p["slug"] == "aspidistra")
+    assert (planta["precio"], planta["stock"]) == (17900, 9)
+    assert cliente.get(f"/{planta['foto']}").headers["content-type"] == "image/jpeg"
+
+
 def test_reporte(admin):
     p = crear(admin, stock=4)
     with Sesion() as s:  # un movimiento viejo no cuenta en la semana
@@ -106,7 +151,7 @@ def test_reporte(admin):
     reporte = admin.get("/api/admin/reporte").json()
     fila = next(f for f in reporte["filas"] if f["nombre"] == p["nombre"])
     assert (fila["entradas"], fila["salidas"], fila["estado"], fila["valor"]) == (4, 1, "bajo", 3001.5)
-    assert reporte["unidades"] == 8 + 25 + 3 + 12 + 18 + 0 + 3
+    assert reporte["unidades"] == 8 + 25 + 3 + 12 + 18 + 0 + 9 + 3
     assert (reporte["bajos"], reporte["agotados"]) == (2, 1)
 
 

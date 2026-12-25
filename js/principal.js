@@ -12,6 +12,7 @@ async function refrescar(){
     const { plantas, origen } = await cargarPlantas();
     catalogo.mostrar(plantas);
     carrito.usarPlantas(plantas);
+    plantasAlDia = Promise.resolve(plantas);
     document.getElementById("catalogo").dataset.origen = origen;
 
     const avisos = [];
@@ -23,8 +24,9 @@ async function refrescar(){
     return plantas;
 }
 
-const plantasListas = refrescar();
-plantasListas.catch(() => catalogo.mostrarError());
+// Promesa con las plantas más recientes: el test la lee al mostrar el resultado
+let plantasAlDia = refrescar();
+plantasAlDia.catch(() => catalogo.mostrarError());
 
 /* En pantallas chicas la escena se muda a la tarjeta del test para verla mientras se responde */
 const escena = document.querySelector(".escena");
@@ -36,7 +38,7 @@ function ubicarEscena(){
 ubicarEscena();
 celular.addEventListener("change", ubicarEscena);
 
-iniciarRecomendador(plantasListas);
+iniciarRecomendador(() => plantasAlDia);
 
 /* ---------- Menú en celular ---------- */
 const botonMenu = document.querySelector(".menu-boton");

@@ -57,6 +57,6 @@ test("si cambia el precio antes de finalizar, avisa y no completa la compra", as
 test("un carrito guardado dañado no rompe la página", async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("neres-carrito", "{roto"));
     await page.goto("/");
-    await expect(page.locator("#catalogo .planta")).toHaveCount(6);
+    await expect(page.locator("#catalogo .planta")).toHaveCount(PLANTAS.length);
     await expect(page.locator("#carrito-cuenta")).toHaveText("0");
 });

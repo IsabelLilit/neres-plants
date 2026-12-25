@@ -20,10 +20,10 @@ test("con API muestra sus precios y stock", async ({ page, api }) => {
 });
 
 const casos = {
-    "Poca luz": ["Sansevieria", "Pothos", "Calathea"],
+    "Poca luz": ["Sansevieria", "Pothos", "Calathea", "Aspidistra"],
     "Mucho sol": ["Suculenta", "Sansevieria"],
-    "Apta para mascotas": ["Suculenta", "Orquídea", "Calathea"],
-    "Fácil de cuidar": ["Suculenta", "Sansevieria", "Pothos"]
+    "Apta para mascotas": ["Suculenta", "Orquídea", "Calathea", "Aspidistra"],
+    "Fácil de cuidar": ["Suculenta", "Sansevieria", "Pothos", "Aspidistra"]
 };
 for (const [nombre, esperadas] of Object.entries(casos)){
     test(`filtro «${nombre}»`, async ({ page }) => {
@@ -31,9 +31,9 @@ for (const [nombre, esperadas] of Object.entries(casos)){
         await filtro(page, nombre).click();
         await expect(nombres(page)).toHaveText(esperadas);
         await expect(filtro(page, nombre)).toHaveAttribute("aria-pressed", "true");
-        await expect(page.locator("#filtros-resultado")).toHaveText(`${esperadas.length} de 6 plantas`);
+        await expect(page.locator("#filtros-resultado")).toHaveText(`${esperadas.length} de ${PLANTAS.length} plantas`);
         await filtro(page, nombre).click();
-        await expect(tarjetas(page)).toHaveCount(6);
+        await expect(tarjetas(page)).toHaveCount(PLANTAS.length);
     });
 }
 
@@ -41,11 +41,11 @@ test("los filtros se combinan y se pueden quitar cuando no queda nada", async ({
     await page.goto("/");
     await filtro(page, "Apta para mascotas").click();
     await filtro(page, "Poca luz").click();
-    await expect(nombres(page)).toHaveText(["Calathea"]);
-    await filtro(page, "Fácil de cuidar").click();
+    await expect(nombres(page)).toHaveText(["Calathea", "Aspidistra"]);
+    await filtro(page, "Mucho sol").click();
     await expect(page.locator("#catalogo")).toContainText("Ninguna planta cumple");
     await page.getByRole("button", { name: "Quitar filtros" }).click();
-    await expect(tarjetas(page)).toHaveCount(6);
+    await expect(tarjetas(page)).toHaveCount(PLANTAS.length);
     await expect(page.locator(".filtro[aria-pressed=true]")).toHaveCount(0);
 });
 
@@ -56,6 +56,13 @@ test("sin stock o sin precio solo se puede consultar", async ({ page, api }) => 
     await expect(page.locator("[data-slug=pothos] .precio")).toContainText("Consulta el precio");
     await expect(page.locator("[data-anadir]")).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Consultar por Pothos" })).toHaveAttribute("href", "#contacto");
+});
+
+test("la aspidistra carga su foto desde el proyecto", async ({ page }) => {
+    await page.goto("/");
+    const foto = page.locator("[data-slug=aspidistra] img");
+    await foto.scrollIntoViewIfNeeded();
+    await expect(foto).toHaveJSProperty("naturalWidth", 700);
 });
 
 test("el texto de un producto nunca se interpreta como HTML", async ({ page, api }) => {
