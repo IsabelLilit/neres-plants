@@ -1,0 +1,114 @@
+[
+  {
+    "slug": "monstera",
+    "nombre": "Monstera",
+    "texto": "Planta decorativa ideal para interiores.",
+    "cuidados": "Luz indirecta. Regar una vez por semana.",
+    "nivelLuz": 2,
+    "nivelRiego": 2,
+    "luz": [
+      "media"
+    ],
+    "tiempo": 2,
+    "mascotas": false,
+    "precio": 24900,
+    "tamano": "Maceta 17 cm",
+    "stock": 8,
+    "foto": "photo-1653788099057-f2085d8369ea",
+    "alt": "Monstera en maceta junto a una ventana"
+  },
+  {
+    "slug": "suculenta",
+    "nombre": "Suculenta",
+    "texto": "Fácil de cuidar y perfecta para oficinas.",
+    "cuidados": "Mucha luz. Regar solo con la tierra seca.",
+    "nivelLuz": 3,
+    "nivelRiego": 1,
+    "luz": [
+      "mucha"
+    ],
+    "tiempo": 1,
+    "mascotas": true,
+    "precio": 6900,
+    "tamano": "Maceta 8 cm",
+    "stock": 25,
+    "foto": "photo-1613581281077-7f8c3a86747c",
+    "alt": "Suculenta en maceta blanca"
+  },
+  {
+    "slug": "orquidea",
+    "nombre": "Orquídea",
+    "texto": "Aporta elegancia y color a cualquier espacio.",
+    "cuidados": "Luz filtrada, sin sol directo. Regar cada 7 a 10 días.",
+    "nivelLuz": 2,
+    "nivelRiego": 2,
+    "luz": [
+      "media"
+    ],
+    "tiempo": 2,
+    "mascotas": true,
+    "precio": 21900,
+    "tamano": "Maceta 12 cm",
+    "stock": 3,
+    "foto": "photo-1632011433298-689d8a6135a4",
+    "alt": "Orquídea blanca en maceta"
+  },
+  {
+    "slug": "sansevieria",
+    "nombre": "Sansevieria",
+    "texto": "Casi indestructible y de forma muy vertical.",
+    "cuidados": "Tolera poca luz. Regar cada 2 o 3 semanas.",
+    "nivelLuz": 1,
+    "nivelRiego": 1,
+    "luz": [
+      "poca",
+      "media",
+      "mucha"
+    ],
+    "tiempo": 1,
+    "mascotas": false,
+    "precio": 15900,
+    "tamano": "Maceta 14 cm",
+    "stock": 12,
+    "foto": "photo-1547516508-e910d368d995",
+    "alt": "Sansevieria en maceta de barro"
+  },
+  {
+    "slug": "pothos",
+    "nombre": "Pothos",
+    "texto": "Colgante, crece rápido y perdona olvidos.",
+    "cuidados": "Poca o media luz. Regar cuando se seca la tierra.",
+    "nivelLuz": 1,
+    "nivelRiego": 2,
+    "luz": [
+      "poca",
+      "media"
+    ],
+    "tiempo": 1,
+    "mascotas": false,
+    "precio": 9900,
+    "tamano": "Maceta 12 cm",
+    "stock": 18,
+    "foto": "photo-1600411833114-bd695886396e",
+    "alt": "Pothos en maceta rosada"
+  },
+  {
+    "slug": "calathea",
+    "nombre": "Calathea",
+    "texto": "Hojas con dibujos que se cierran de noche.",
+    "cuidados": "Luz indirecta. Tierra siempre algo húmeda.",
+    "nivelLuz": 2,
+    "nivelRiego": 3,
+    "luz": [
+      "poca",
+      "media"
+    ],
+    "tiempo": 3,
+    "mascotas": true,
+    "precio": 18900,
+    "tamano": "Maceta 14 cm",
+    "stock": 0,
+    "foto": "photo-1597306200021-f8e16b12fb45",
+    "alt": "Calathea en maceta de cerámica blanca"
+  }
+]

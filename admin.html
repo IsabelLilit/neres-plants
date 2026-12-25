@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Panel - Nere's Plants</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <header>
+        <nav class="contenedor" aria-label="Panel">
+            <a class="logo" href="/">Nere's Plants</a>
+            <button type="button" class="salir" id="salir" hidden>Cerrar sesión</button>
+        </nav>
+    </header>
+
+    <main class="contenedor panel">
+        <p class="aviso" id="aviso" role="status"></p>
+
+        <form class="acceso" id="acceso" hidden>
+            <h1>Panel de la tienda</h1>
+            <label>Usuario <input name="usuario" autocomplete="username" required></label>
+            <label>Contraseña <input name="clave" type="password" autocomplete="current-password" required></label>
+            <button class="boton">Entrar</button>
+        </form>
+
+        <div id="panel" hidden>
+            <h1>Inventario</h1>
+            <dl class="resumen" id="resumen"></dl>
+
+            <section aria-labelledby="titulo-productos">
+                <div class="barra-titulo">
+                    <h2 id="titulo-productos">Productos</h2>
+                    <button type="button" class="boton" id="nuevo">Nuevo producto</button>
+                </div>
+                <div class="tabla-marco">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Producto</th>
+                                <th scope="col" class="numero">Precio</th>
+                                <th scope="col" class="numero">Stock</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col" class="numero">Entradas / salidas (7 días)</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productos"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section aria-labelledby="titulo-reportes">
+                <div class="barra-titulo">
+                    <h2 id="titulo-reportes">Reportes</h2>
+                    <button type="button" class="boton boton-borde" id="generar">Actualizar el de hoy</button>
+                </div>
+                <p>Se crea uno por día mientras la tienda está encendida. Se abren con Excel.</p>
+                <ul class="reportes" id="reportes"></ul>
+            </section>
+        </div>
+    </main>
+
+    <dialog id="dialogo-producto" aria-labelledby="titulo-producto">
+        <form id="form-producto">
+            <h2 id="titulo-producto"></h2>
+            <p class="error" role="alert"></p>
+            <div class="campos">
+                <label>Nombre <input name="nombre" maxlength="80" required></label>
+                <label>Tamaño <input name="tamano" maxlength="80" placeholder="Maceta 14 cm"></label>
+                <label>Precio <input name="precio" type="number" min="0" max="99999999" step="0.01" placeholder="Vacío: consultar"></label>
+                <label id="campo-stock">Stock inicial <input name="stock" type="number" min="0" max="100000" value="0" required></label>
+                <label>Avisar con este stock o menos <input name="stockMinimo" type="number" min="0" max="100000" value="5" required></label>
+                <label class="ancho">Descripción <input name="texto" maxlength="200" required></label>
+                <label class="ancho">Cuidados <input name="cuidados" maxlength="300" required></label>
+                <label>Luz en la ficha
+                    <select name="nivelLuz"><option value="1">Poca</option><option value="2" selected>Media</option><option value="3">Mucha</option></select>
+                </label>
+                <label>Riego en la ficha
+                    <select name="nivelRiego"><option value="1">Poco</option><option value="2" selected>Medio</option><option value="3">Frecuente</option></select>
+                </label>
+                <label>Atención que pide
+                    <select name="tiempo"><option value="1">Muy poca</option><option value="2" selected>Algo</option><option value="3">Bastante</option></select>
+                </label>
+                <fieldset>
+                    <legend>Lugares donde anda bien (para el test)</legend>
+                    <label><input type="checkbox" name="luz" value="poca"> Poca luz</label>
+                    <label><input type="checkbox" name="luz" value="media"> Luz media</label>
+                    <label><input type="checkbox" name="luz" value="mucha"> Mucha luz</label>
+                </fieldset>
+                <label class="ancho">Foto (https://…, img/archivo.jpg o id de Unsplash) <input name="foto" maxlength="500" pattern="photo-[A-Za-z0-9_\-]+|https://\S+|img/[A-Za-z0-9_.\/\-]+" required></label>
+                <label class="ancho">Descripción de la foto <input name="alt" maxlength="200" required></label>
+                <label class="casilla"><input type="checkbox" name="mascotas"> Segura para perros y gatos</label>
+                <label class="casilla"><input type="checkbox" name="activo" checked> A la venta</label>
+            </div>
+            <div class="acciones">
+                <button type="button" class="volver" data-cerrar>Cancelar</button>
+                <button class="boton">Guardar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="dialogo-stock" aria-labelledby="titulo-stock">
+        <form id="form-stock">
+            <h2 id="titulo-stock"></h2>
+            <p class="error" role="alert"></p>
+            <div class="campos">
+                <label>Movimiento
+                    <select name="signo"><option value="1">Entrada (suma)</option><option value="-1">Salida (resta)</option></select>
+                </label>
+                <label>Unidades <input name="unidades" type="number" min="1" max="100000" required></label>
+                <label class="ancho">Motivo <input name="motivo" maxlength="200" placeholder="Compra a proveedor, venta, planta dañada…" required></label>
+            </div>
+            <div class="acciones">
+                <button type="button" class="volver" data-cerrar>Cancelar</button>
+                <button class="boton">Guardar</button>
+            </div>
+            <h3>Últimos movimientos</h3>
+            <ul class="movimientos" id="movimientos"></ul>
+        </form>
+    </dialog>
+
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>

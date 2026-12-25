@@ -1,0 +1,21 @@
+{
+  "name": "neres-plants",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tienda de plantas con catálogo, recomendador, carrito de demostración y panel de inventario",
+  "scripts": {
+    "preparar": "node scripts/preparar.mjs",
+    "start": "node scripts/iniciar.mjs",
+    "reporte": "node scripts/reporte.mjs",
+    "test": "playwright test --project=web --project=celular",
+    "test:todo": "node scripts/probar.mjs",
+    "evidencia": "node scripts/probar.mjs --evidencia",
+    "capturas": "node scripts/capturas.mjs",
+    "publicar": "node scripts/publicar.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "http-server": "^14.1.1"
+  }
+}
